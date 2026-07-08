@@ -10,12 +10,14 @@ class FixtureRepository {
   Future<List<FixtureModel>> getFixtures({required DateTime date}) async {
     /// Fetches data from the API.
     final response = await _fixtureService.getFixtures(data: date);
+    
     /// Extract the fixtures list from the JSON response.
     final fixtures = response.data['response'] as List;
+  
     // 3- Map each JSON object to a FixtureModel.
     return fixtures
         .map(
-          (fixture) => FixtureModel.fromJson(fixtures as Map<String, dynamic>),
+          (fixture) => FixtureModel.fromJson(fixture as Map<String, dynamic>),
         )
         .toList();
   }

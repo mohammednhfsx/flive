@@ -10,6 +10,7 @@ class FixtureModel {
   final LeagueModel league;
   final TeamsModel teams;
   final GoalsModel goals;
+  
 
   const FixtureModel({
     required this.fixture,
@@ -34,4 +35,93 @@ class FixtureModel {
       ),
     );
   }
+
+
+  // =========================
+// Teams
+// =========================
+
+String get homeTeamName => teams.home.name;
+
+String get awayTeamName => teams.away.name;
+
+String get homeLogo => teams.home.logo;
+
+String get awayLogo => teams.away.logo;
+
+// =========================
+// League
+// =========================
+
+String get leagueName => league.name;
+
+String get leagueLogo => league.logo;
+
+// =========================
+// Fixture
+// =========================
+
+int get fixtureId => fixture.id;
+
+DateTime get date => fixture.date;
+
+String get status => fixture.status.short;
+String get statusLong => fixture.status.long;
+
+// =========================
+// Goals
+// =========================
+
+int get homeGoals => goals.home ?? 0;
+
+int get awayGoals => goals.away ?? 0;
+
+String get scoreDisplay => "$homeGoals : $awayGoals";
+// =========================
+// =========================
+
+
+
+
+  // هل المباراة مباشرة؟
+
+bool get isLive {
+  switch (status) {
+    case '1H':
+    case '2H':
+    case 'HT':
+    case 'ET':
+    case 'BT':
+    case 'P':
+    case 'LIVE':
+      return true;
+
+    default:
+      return false;
+  }
+}
+
+// هل المباراة منتهية؟
+bool get isFinished {
+  switch (status) {
+    case 'FT':
+    case 'AET':
+    case 'PEN':
+      return true;
+
+    default:
+      return false;
+  }
+}
+bool get isUpcoming => status == 'NS';
+
+// وقت المباراة
+DateTime get kickOff => fixture.date;
+
+// الدقيقة الحالية
+int? get minute => fixture.status.elapsed;
+
+
+
+
 }

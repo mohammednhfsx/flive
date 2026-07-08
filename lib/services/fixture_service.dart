@@ -11,7 +11,7 @@ class FixtureService {
 
     return  _apiClient.get(
       ApiEndpoints.fixtures,
-      queryParameters: {"data": formattedDate},
+      queryParameters: {"date": formattedDate},
     );
   }
 }

@@ -209,5 +209,5 @@ class AppTheme {
 
   /// احصل على خلفية الـ Home حسب الـ Mode
   static Color getHomeBackground(bool isDark) =>
-      isDark ? const Color(0xFF1A1625) : Colors.white;
+      isDark ? const Color(0xFF1A1625) : const Color(0xffF6F6F6);
 }
