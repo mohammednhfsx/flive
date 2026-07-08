@@ -16,7 +16,7 @@ class TeamLogo extends StatelessWidget {
       width: 32,
       height: 32,
       fit: BoxFit.contain,
-      errorWidget: (_, __, ___) =>
+      errorWidget: (_, _, _) =>
           const Icon(Icons.shield_outlined, size: 28, color: Colors.grey),
     );
   }

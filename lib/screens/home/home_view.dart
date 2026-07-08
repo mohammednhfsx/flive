@@ -2,7 +2,6 @@ import 'package:flive/controller/home_controller.dart';
 import 'package:flive/core/theme/app_colors.dart';
 import 'package:flive/core/widgets/home_header.dart';
 import 'package:flive/core/widgets/league_chip.dart';
-import 'package:flive/core/widgets/match_card/match_card.dart';
 import 'package:flive/core/widgets/match_card/match_slider.dart';
 import 'package:flive/core/widgets/match_card/match_tile.dart';
 import 'package:flutter/material.dart';

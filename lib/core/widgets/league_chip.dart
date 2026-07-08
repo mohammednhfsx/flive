@@ -43,7 +43,7 @@ class LeagueChip extends StatelessWidget {
                 child: CircularProgressIndicator(strokeWidth: 1),
               ),
 
-              errorWidget: (_, __, ___) =>
+              errorWidget: (_, _, _) =>
                   const Icon(Icons.sports_soccer, size: 32),
             ),
             const SizedBox(width: 8),

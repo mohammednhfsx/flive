@@ -31,7 +31,7 @@ class MatchCardTeamColumn extends StatelessWidget {
             height: 20,
             child: CircularProgressIndicator(strokeWidth: 1),
           ),
-          errorWidget: (_, __, ___) => const Icon(
+          errorWidget: (_, _, _) => const Icon(
             Icons.sports_soccer,
             size: 32,
           ),
