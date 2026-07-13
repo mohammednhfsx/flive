@@ -15,9 +15,12 @@ class FixtureController extends GetxController {
 
   }
 
-  Future<void> fetchFixtures({required DateTime date}) async {
+  Future<void> fetchFixtures({required DateTime date,  bool showLoading = true,}) async {
     try {
+     if (showLoading) {
       isloading.value = true;
+    }
+      
 
       final result = await _fixtureRepository.getFixtures(date: date);
 
@@ -25,7 +28,9 @@ class FixtureController extends GetxController {
     } catch (e) {
       errorMessage.value = e.toString();
     } finally {
+       if (showLoading) {
       isloading.value = false;
+    }
     }
   }
   

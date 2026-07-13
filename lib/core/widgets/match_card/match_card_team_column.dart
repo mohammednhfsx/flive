@@ -26,11 +26,10 @@ class MatchCardTeamColumn extends StatelessWidget {
           width: 40,
           height: 40,
           fit: BoxFit.contain,
-          placeholder: (context, url) => const SizedBox(
-            width: 20,
-            height: 20,
-            child: CircularProgressIndicator(strokeWidth: 1),
-          ),
+       placeholder: (_, _) => const SizedBox(
+  width: 20,
+  height: 20,
+),
           errorWidget: (_, _, _) => const Icon(
             Icons.sports_soccer,
             size: 32,

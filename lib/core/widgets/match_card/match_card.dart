@@ -1,5 +1,6 @@
 import 'package:flive/core/theme/app_colors.dart';
 import 'package:flive/core/theme/match_card_theme.dart';
+import 'package:flive/core/widgets/match_card/world_cup_match_card.dart';
 import 'package:flive/models/fixture_model.dart';
 import 'package:flutter/material.dart';
 import 'match_card_score_badge.dart';
@@ -14,13 +15,21 @@ class MatchCard extends StatelessWidget {
 
   final FixtureModel fixture;
   final double activeness;
+  bool get isWorldCup =>
+    fixture.leagueName.toLowerCase().contains("world cup");
 
   @override
   Widget build(BuildContext context) {
+      if (isWorldCup) {
+    return WorldCupMatchCard(
+      fixture: fixture,
+      activeness: activeness,
+    );
+  }
     final theme = MatchCardTheme.fromActiveness(
       activeness: activeness,
       leagueName: fixture.leagueName,
-      inactiveBackground: Colors.white,
+      inactiveBackground: Colors.grey.shade300,
       inactiveAccent: AppColors.darkTextPrimary,
     );
 
@@ -47,7 +56,7 @@ class MatchCard extends StatelessWidget {
           ),
           const SizedBox(height: 4),
           Text(
-            fixture.league.round ?? "",
+            fixture.competitionSubtitle,
             style: TextStyle(
               color: theme.subtitleColor,
               fontSize: 13,
@@ -68,7 +77,7 @@ class MatchCard extends StatelessWidget {
               Expanded(
                 flex: 2,
                 child: MatchCardScoreBadge(
-                  scoreDisplay: fixture.scoreDisplay,
+                  scoreDisplay: fixture.score,
                   status: fixture.status,
                   scoreColor: theme.scoreColor,
                   badgeBg: theme.badgeBg,

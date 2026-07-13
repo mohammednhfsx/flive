@@ -1,3 +1,6 @@
+import 'package:flive/screens/favorites/favorites_view.dart';
+import 'package:flive/screens/league_screen.dart';
+import 'package:flive/screens/news_view.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../home/home_view.dart';
@@ -8,7 +11,10 @@ class MainView extends GetView<MainController> {
 
   static const _pages = [
     HomeView(),
-   
+    LeagueScreen(),
+    FavoritesView(),
+    NewsView(),
+    // SettingsView(),
   ];
 
   @override

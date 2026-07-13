@@ -1,3 +1,4 @@
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flive/models/fixture_model.dart';
 import 'match_card.dart';
@@ -36,6 +37,8 @@ class _MatchCardSliderState extends State<MatchCardSlider> {
       height: 230,
       child: PageView.builder(
         controller: _controller,
+      dragStartBehavior: DragStartBehavior.start,
+     
         itemCount: widget.fixtures.length,
         itemBuilder: (context, index) {
           double t = 1;

@@ -1,4 +1,5 @@
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:flive/core/utils/football_cache_manager.dart';
 import 'package:flutter/material.dart';
 
 class TeamTile extends StatelessWidget {
@@ -20,6 +21,7 @@ class TeamTile extends StatelessWidget {
           imageUrl: logo,
           width: 42,
           height: 42,
+           cacheManager: FootballCacheManager.instance,
         ),
 
         const SizedBox(height: 8),

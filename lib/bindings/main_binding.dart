@@ -13,6 +13,9 @@ class MainBinding extends Bindings {
     Get.lazyPut<ThemeController>(() => ThemeController(), fenix: true);
     Get.lazyPut<LocaleController>(() => LocaleController(), fenix: true);
     Get.lazyPut<SettingsController>(() => SettingsController(), fenix: true);
+      //   Get.lazyPut<SettingsViewController>(
+      // () => SettingsViewController(),
+      // fenix: true,);
     HomeBinding().dependencies();
     Get.put(MainController());
   }

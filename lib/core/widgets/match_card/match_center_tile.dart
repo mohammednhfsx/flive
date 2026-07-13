@@ -39,7 +39,7 @@ class MatchCenter extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         Text(
-          fixture.scoreDisplay,
+          fixture.score,
           style: const TextStyle(
             fontSize: 19,
             fontWeight: FontWeight.bold,

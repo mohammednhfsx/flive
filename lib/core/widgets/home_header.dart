@@ -13,12 +13,14 @@ class HomeHeader extends StatelessWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          SizedBox(
-            height: 50,
-            child: Image.asset(
-              "assets/images/ChatGPT Image Jul 3, 2026, 04_50_17 PM.png",
-            ),
-          ),
+          // SizedBox(
+          //   height: 60,
+          //   child: ClipRRect(borderRadius: BorderRadius.all(Radius.circular(30)),
+          //     child: Image.asset(
+          //       "assets/images/a.png",
+          //     ),
+          //   ),
+          // ),
 
           const SizedBox(width: 12),
           Expanded(
@@ -31,11 +33,11 @@ class HomeHeader extends StatelessWidget {
                   color: Colors.black87,
                 ),
                 children: [
-                  const TextSpan(text: 'Flive'),
+                  const TextSpan(text: 'Live'),
 
                   TextSpan(
-                    text: ' Score',
-                    style: TextStyle(color: AppColors.primaryGreen),
+                    text: ' Arena',
+                    style: TextStyle(color: AppColors.homeDark_Purple),
                   ),
                 ],
               ),
@@ -53,7 +55,7 @@ class HomeHeader extends StatelessWidget {
                 icon: const Icon(
                   Icons.search,
                   size: 20,
-                  color: AppColors.primaryGreen,
+                  color: AppColors.darkTextSecondary,
                 ),
                 onPressed: onSearchTap,
               ),

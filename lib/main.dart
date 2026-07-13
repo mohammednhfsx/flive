@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:flutter_cache_manager/flutter_cache_manager.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import 'controller/locale_controller.dart';
@@ -10,6 +11,9 @@ import 'routes/app_pages.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+    try {
+    await DefaultCacheManager().emptyCache();
+  } catch (_) {}
   await GetStorage.init();
 
   Get.put(ThemeController());

@@ -1,4 +1,3 @@
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 
 class LeagueChip extends StatelessWidget {
@@ -31,20 +30,16 @@ class LeagueChip extends StatelessWidget {
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            CachedNetworkImage(
-              imageUrl: logo,
+            Image.network(
+               logo,
               width: 20,
               height: 20,
               fit: BoxFit.contain,
+             
+              
 
-              placeholder: (context, url) => const SizedBox(
-                width: 20,
-                height: 20,
-                child: CircularProgressIndicator(strokeWidth: 1),
-              ),
-
-              errorWidget: (_, _, _) =>
-                  const Icon(Icons.sports_soccer, size: 32),
+    
+                
             ),
             const SizedBox(width: 8),
             Text(
