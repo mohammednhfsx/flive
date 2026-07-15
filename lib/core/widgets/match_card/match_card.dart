@@ -7,25 +7,17 @@ import 'match_card_score_badge.dart';
 import 'match_card_team_column.dart';
 
 class MatchCard extends StatelessWidget {
-  const MatchCard({
-    super.key,
-    required this.fixture,
-    this.activeness = 1,
-  });
+  const MatchCard({super.key, required this.fixture, this.activeness = 1});
 
   final FixtureModel fixture;
   final double activeness;
-  bool get isWorldCup =>
-    fixture.leagueName.toLowerCase().contains("world cup");
+  bool get isWorldCup => fixture.leagueName.toLowerCase().contains("world cup");
 
   @override
   Widget build(BuildContext context) {
-      if (isWorldCup) {
-    return WorldCupMatchCard(
-      fixture: fixture,
-      activeness: activeness,
-    );
-  }
+    if (isWorldCup) {
+      return WorldCupMatchCard(fixture: fixture, activeness: activeness);
+    }
     final theme = MatchCardTheme.fromActiveness(
       activeness: activeness,
       leagueName: fixture.leagueName,
@@ -36,10 +28,7 @@ class MatchCard extends StatelessWidget {
     return AnimatedContainer(
       duration: const Duration(milliseconds: 50),
       width: 300,
-      padding: const EdgeInsets.symmetric(
-        horizontal: 18,
-        vertical: 22,
-      ),
+      padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 22),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(24),
         gradient: theme.gradient,
@@ -57,10 +46,7 @@ class MatchCard extends StatelessWidget {
           const SizedBox(height: 4),
           Text(
             fixture.competitionSubtitle,
-            style: TextStyle(
-              color: theme.subtitleColor,
-              fontSize: 13,
-            ),
+            style: TextStyle(color: theme.subtitleColor, fontSize: 13),
           ),
           const Spacer(),
           Row(

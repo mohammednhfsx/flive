@@ -1,6 +1,8 @@
 import 'package:flive/core/widgets/match_card/match_center_tile.dart';
 import 'package:flive/core/widgets/match_card/team_name%20.dart';
+import 'package:flive/routes/app_routes.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import '../../../models/fixture_model.dart';
 import 'team_logo.dart';
 
@@ -17,7 +19,14 @@ class MatchTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return InkWell(
-      onTap: onTap,
+      onTap: (){
+     
+        Get.toNamed(
+          
+          AppRoutes.matchDetails,
+          arguments: fixture
+        );
+      },
       borderRadius: BorderRadius.circular(18),
       child: Container(
         height: 82,

@@ -14,4 +14,5 @@ class AppRoutes {
   static const String league = '/league/:id';
   static const String search = '/search';
   static const String FixturesView = '/FixturesView';
+  static const matchDetails = '/match-details';
 }

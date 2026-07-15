@@ -1,13 +1,13 @@
+import 'package:flive/routes/app_routes.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flive/models/fixture_model.dart';
+import 'package:get/get_core/src/get_main.dart';
+import 'package:get/get_navigation/src/extension_navigation.dart';
 import 'match_card.dart';
 
 class MatchCardSlider extends StatefulWidget {
-  const MatchCardSlider({
-    super.key,
-    required this.fixtures,
-  });
+  const MatchCardSlider({super.key, required this.fixtures});
 
   final List<FixtureModel> fixtures;
 
@@ -37,24 +37,25 @@ class _MatchCardSliderState extends State<MatchCardSlider> {
       height: 230,
       child: PageView.builder(
         controller: _controller,
-      dragStartBehavior: DragStartBehavior.start,
-     
+        dragStartBehavior: DragStartBehavior.start,
+
         itemCount: widget.fixtures.length,
         itemBuilder: (context, index) {
           double t = 1;
 
           if (_controller.position.haveDimensions) {
-            final page =
-                _controller.page ?? _controller.initialPage.toDouble();
+            final page = _controller.page ?? _controller.initialPage.toDouble();
             final delta = (page - index).abs();
             t = (1 - delta).clamp(0.0, 1.0);
           }
 
           return Padding(
             padding: const EdgeInsets.symmetric(horizontal: 8),
-            child: MatchCard(
-              fixture: widget.fixtures[index],
-              activeness: t,
+            child: InkWell(
+              onTap: () {
+                Get.toNamed(AppRoutes.matchDetails);
+              },
+              child: MatchCard(fixture: widget.fixtures[index], activeness: t),
             ),
           );
         },

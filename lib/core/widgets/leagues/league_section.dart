@@ -25,34 +25,28 @@ class LeagueSection extends StatelessWidget {
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
         child: Theme(
           data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
-          child: ExpansionTile(iconColor: AppColors.homeDark_CardGradientStart,
-            initiallyExpanded: true,
-         
-            title: Column( crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                    Text(
-        league.name,
-        style: const TextStyle(
-          fontSize: 14,
-          fontWeight: FontWeight.bold,
-        ),
-      ),
-      const SizedBox(height: 2,) ,
-          Text(
-       fixtures.first.competitionSubtitle,
-              style: TextStyle(
-          fontSize: 12,
-          color: Colors.grey.shade600,
-        ),
-
-      ),
-
-              ]
-            
-            ),
-            children: fixtures
-                .map((fixture) => MatchTile(fixture: fixture))
-                .toList(),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                league.name,
+                style: const TextStyle(
+                  fontSize: 14,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+              const SizedBox(height: 2,),
+              Text(
+                fixtures.first.competitionSubtitle,
+                style: TextStyle(
+                  fontSize: 12,
+                  color: Colors.grey.shade600,
+                ),
+              ),
+              ...fixtures
+                  .map((fixture) => MatchTile(fixture: fixture))
+                  .toList(),
+            ],
           ),
         ),
       ),

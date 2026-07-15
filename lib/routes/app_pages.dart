@@ -1,4 +1,6 @@
 import 'package:flive/bindings/fixture_binding.dart';
+import 'package:flive/bindings/match_details_binding.dart';
+import 'package:flive/screens/match/match_details_screen.dart';
 import 'package:flive/screens/veiw_fixture.dart';
 import 'package:get/get.dart';
 
@@ -36,6 +38,11 @@ class AppPages {
       binding: MainBinding(),
       transition: Transition.fadeIn,
     ),
+    GetPage(
+   name: AppRoutes.matchDetails,
+   page: () => const MatchDetailsScreen(),
+   binding: MatchDetailsBinding(),
+),
   
   
   ];
