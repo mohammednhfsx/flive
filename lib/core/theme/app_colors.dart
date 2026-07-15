@@ -4,7 +4,7 @@ class AppColors {
   AppColors._();
 
   // ===== PRIMARY COLORS =====
-  static const Color primaryGreen = Color(0xFF4CAF50);
+  static const Color primaryGreen = Color.fromARGB(255, 147, 218, 60);
   static const Color primaryGreenDark = Color(0xFF388E3C);
 
   // ===== ACCENT COLORS =====
@@ -17,7 +17,7 @@ class AppColors {
   static const Color lossRed    = Color(0xFFE53935); // = accentRed
 
   // ===== LIGHT MODE =====
-  static const Color lightBackground    = Color(0xFFFFFFFF);
+  static const Color lightBackground    = Color(0xffF6F6F6);
   static const Color lightSurface       = Color(0xFFF5F5F5);
   static const Color lightCard          = Color(0xFFFAFAFA);
   static const Color lightTextPrimary   = Color(0xFF1C1A28);

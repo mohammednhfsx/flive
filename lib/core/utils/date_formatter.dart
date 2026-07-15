@@ -3,8 +3,8 @@ import 'package:intl/intl.dart';
 class DateFormatter {
   DateFormatter._();
 
-static String formatApiDate(DateTime data) {
-  return DateFormat('yyy-mm-dd').format(data);
+static String formatApiDate(DateTime date) {
+ return DateFormat('yyyy-MM-dd').format(date);
 }
 
   static String formatMatchTime(DateTime date, {String locale = 'en'}) {

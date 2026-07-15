@@ -16,7 +16,7 @@ class TeamModel {
       id: json['id'] as int,
       name: json['name'] as String,
       logo: json['logo'] as String,
-      winner: json['winner'] as bool,
+      winner: json['winner'] as bool?,
     );
   }
 }

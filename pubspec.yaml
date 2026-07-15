@@ -18,6 +18,10 @@ dependencies:
   get_storage: ^2.1.1
   intl: ^0.20.2
   dio: ^5.9.2
+  carousel_slider: ^5.1.2
+  scrollable_positioned_list: ^0.3.8
+  easy_refresh: ^3.5.1
+  custom_refresh_indicator: ^4.0.1
 
 dev_dependencies:
   flutter_test:

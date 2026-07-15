@@ -5,11 +5,16 @@ class LeagueModel {
   final String logo;
   final int season;
    final String? round;
+    final String type;
 
-  LeagueModel({
-    required this.id,
-    required this.name, required this.country, required this.logo, required this.season, this.round,
-  });
+const LeagueModel({
+  required this.id,
+  required this.name,
+  required this.country,
+  required this.logo,
+  required this.season,
+  this.round, required this.type,
+});
 
   factory LeagueModel.fromJson(Map<String,dynamic> json) {
     return LeagueModel(
@@ -19,6 +24,7 @@ class LeagueModel {
       logo: json['logo'] as String,
       season: json['season'] as int,
       round: json['round'] as String?,
+        type: json['type'] ?? "",
     );
   }
 }
